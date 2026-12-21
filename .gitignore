@@ -1,0 +1,22 @@
+.agents/
+.claude/
+skills-lock.json
+
+# Binaries and build artifacts
+bin/
+dist/
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Test artifacts
+*.test
+*.out
+cover.out
+coverprofile.out
+
+# IDE / editor
+.idea/
+.vscode/
+*.swp

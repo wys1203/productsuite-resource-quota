@@ -1,0 +1,29 @@
+# This rule is not used by the project productsuite-resource-quota itself.
+# It is provided to allow the cluster admin to help manage permissions for users.
+#
+# Grants read-only access to quota.wys1203.dev resources.
+# This role is intended for users who need visibility into these resources
+# without permissions to modify them. It is ideal for monitoring purposes and limited-access viewing.
+
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    app.kubernetes.io/name: productsuite-resource-quota
+    app.kubernetes.io/managed-by: kustomize
+  name: productsuiteresourcequota-viewer-role
+rules:
+- apiGroups:
+  - quota.wys1203.dev
+  resources:
+  - productsuiteresourcequotas
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - quota.wys1203.dev
+  resources:
+  - productsuiteresourcequotas/status
+  verbs:
+  - get

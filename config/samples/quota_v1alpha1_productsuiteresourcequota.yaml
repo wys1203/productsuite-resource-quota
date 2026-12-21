@@ -1,0 +1,23 @@
+apiVersion: quota.wys1203.dev/v1alpha1
+kind: ProductSuiteResourceQuota
+metadata:
+  labels:
+    app.kubernetes.io/name: productsuite-resource-quota
+    app.kubernetes.io/managed-by: kustomize
+  name: team-alpha-quota
+spec:
+  productSuite: "Team-Alpha"
+  hard:
+    requests.cpu: "20"
+    requests.memory: 64Gi
+    limits.cpu: "40"
+    limits.memory: 128Gi
+  # floor 由 controller 從 workload 宣告推導（ADR-0015）——spec 裡沒有 floor 數值，
+  # 生效值見 status.floorsByNamespace。overrides 只放推導看不見的需求。
+  namespaceFloors:
+    mode: Derived
+    overrides:
+      team-a-billing:
+        requests.cpu: "6"   # 月結批次，有 deadline；Job 無持續副本數，推導得 0
+  excludedNamespaces:
+    - team-a-sandbox
